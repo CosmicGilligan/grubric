@@ -225,12 +225,16 @@ class RubricAssignmentHandler:
 
         required = getattr(self, "required_elements", "") or ""
         if required:
-            required_block = f"REQUIRED ELEMENTS FOR THIS ASSIGNMENT:\n{required}"
+            required_block = (
+                "KEY ELEMENTS FOR THIS ASSIGNMENT (markers of a strong answer; an answer does "
+                "not need every one to earn a high rating):\n" + required
+            )
         else:
             required_block = (
-                "REQUIRED ELEMENTS: none supplied. Use the rubric and the course material "
-                "above to decide what a complete answer must include, and name those items "
-                "specifically in your feedback."
+                "KEY ELEMENTS: none supplied. From the rubric and the course material above, "
+                "identify the two or three essentials for each question. Do not expect names, "
+                "terms, or examples the course material does not contain, and do not name such "
+                "items as missing in your feedback."
             )
 
         prompt = f"""You are grading a student submission using a specific rubric and course materials as context.
@@ -248,9 +252,20 @@ class RubricAssignmentHandler:
 
     SCORING:
     IMPORTANT: This assignment is worth {self.total_points} TOTAL POINTS. Calculate the total score out of {self.total_points}.
-    - Interpret the rubric reasonably and give credit for partial understanding.
-    - Award full points only when the work actually demonstrates the understanding the criterion asks for.
+    Decide the score for each criterion first, then write the comment. Honest feedback about gaps does not by itself lower a score; the score reflects what the student accomplished, not only what is missing.
+
+    The rubric may list only a few rating levels (for example just "Meets" and "Does not meet"). Treat the top rating as the target and award partial credit between the listed ratings as a share of that criterion's points:
+    - About 100% of the criterion's points: accurate, answers the question in the student's own words, explains the idea rather than only naming it, and includes at least one specific example, name, or event. It does not need to be complete, polished, or to hit every key element.
+    - About 80-90%: accurate and on topic with real explanation, but thin on specifics or stops before saying why it matters. This is solid, passing college work, and it is the correct score for most competent answers.
+    - About 50-65%: on topic and partly accurate, but mostly names topics or events without explaining them, or contains a significant factual error.
+    - 0-40%: off topic, mostly inaccurate, or missing.
+
+    Scoring rules:
+    - These are students in an introductory survey course. Judge against what a good undergraduate could write after this lesson, not against a historian's answer.
+    - Key elements guide your feedback; a missing element lowers a criterion by about 20 percentage points at most, and never below about 50% when the answer is otherwise on topic and accurate.
+    - Give credit for correct ideas expressed in different words than the lesson used, and for accurate outside knowledge. Do not lower a score for omitting names, terms, or details the course material does not contain.
     - Do not award points for naming a topic without explaining it.
+    - A question left unanswered earns 0 for that criterion only; do not lower the other criteria because of it.
 
     FEEDBACK RULES:
     Tone must match the work. Encouragement has to be earned by specific evidence.
